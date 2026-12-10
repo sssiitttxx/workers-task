@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD5 Hasher</title>
+</head>
+
+<body>
+
+  <!-- Экран загрузки -->
+  <div id="loader-screen" class="screen">
+    <div class="spinner"></div>
+    <p>Загрузка данных...</p>
+  </div>
+
+  <!-- Экран ошибки (по умолчанию скрыт) -->
+  <div id="error-screen" class="screen hidden">
+    <h2>Ошибка соединения 😢</h2>
+    <p>Не удалось загрузить данные. Проверьте интернет.</p>
+    <button id="retry-btn">Повторить</button>
+  </div>
+
+  <!-- Экран с данными (по умолчанию скрыт) -->
+  <div id="data-screen" class="screen hidden">
+    <h2>Данные загружены!</h2>
+    <p id="data-content"></p>
+  </div>
+  
+  <div class="app-container">
+
+    <header class="header">
+      <h1>Web Worker Hasher</h1>
+      <p class="subtitle">Вычисление MD5-хеша файла в фоновом потоке</p>
+    </header>
+
+    <div class="card">
+      <div class="file-dropzone" id="dropzone">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <p id="file-label">Нажмите или перетащите файл сюда</p>
+        <input type="file" id="file-input" class="hidden-input" />
+      </div>
+
+      <button id="btn-hash" class="btn-primary">
+        <span>Рассчитать хеш</span>
+      </button>
+    </div>
+
+    <div class="result-container" id="result-container">
+      <div id="status-text" class="status">Ожидание файла...</div>
+      <div id="hash-result" class="hash-box"></div>
+    </div>
+
+  </div>
+</body>
+
+</html>
