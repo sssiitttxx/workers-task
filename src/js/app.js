@@ -59,28 +59,33 @@ const dataContent = document.getElementById("data-content");
 const retryBtn = document.getElementById("retry-btn");
 
 async function loadData() {
-  // Показываем лоадер
   loader.classList.remove("hidden");
   errorScreen.classList.add("hidden");
   dataScreen.classList.add("hidden");
 
+  // Создаем контроллер для отмены запроса
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000); // Таймаут 5 секунд
+
   try {
-    const response = await fetch("http://localhost:3000/api/data");
+    const response = await fetch("http://localhost:3000/api/data", {
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId); // Если успели, отменяем таймаут
+
     if (!response.ok) throw new Error("Ошибка сервера");
 
     const data = await response.json();
-
-    // Успех: скрываем лоадер, показываем данные
     loader.classList.add("hidden");
     dataScreen.classList.remove("hidden");
     dataContent.textContent = data.message;
 
-    // Через 2 секунды скрываем экран данных, чтобы показать хешер
     setTimeout(() => {
       dataScreen.classList.add("hidden");
     }, 2000);
   } catch (err) {
-    // Ошибка: скрываем лоадер, показываем экран ошибки
+    clearTimeout(timeoutId);
+    // Если ошибка — показываем экран
     loader.classList.add("hidden");
     errorScreen.classList.remove("hidden");
   }
