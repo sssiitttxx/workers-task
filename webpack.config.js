@@ -30,6 +30,10 @@ module.exports = (env, argv) => {
           skipWaiting: true,
           swDest: "service-worker.js",
           cleanupOutdatedCaches: true,
+          // ✅ Ключевые настройки для подпапки GitHub Pages:
+          modifyURLPrefix: { "/": "/workers-task/" }, // Переписываем пути кеша
+          scope: "/workers-task/", // Ограничиваем область SW
+          navigateFallback: "/workers-task/index.html", // Fallback для SPA
         }),
     ].filter(Boolean),
 

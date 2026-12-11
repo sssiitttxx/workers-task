@@ -71,7 +71,7 @@ async function loadData() {
     const response = await fetch("http://localhost:3000/api/data", {
       signal: controller.signal,
     });
-    clearTimeout(timeoutId); // Если успели, отменяем таймаут
+    clearTimeout(timeoutId); 
 
     if (!response.ok) throw new Error("Ошибка сервера");
 
